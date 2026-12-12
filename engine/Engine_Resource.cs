@@ -53,7 +53,7 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
 
         public static unsafe void InitializeShaderPBR()
         {
-            //mostly OK i think idk
+            //mostly OK i think idk uppies
             var usage = 1;
             Mat_PBR = LoadShader("resources/shader/pbr.vs", "resources/shader/pbr.fs");
             Shadow = LoadShader("resources/shader/shadow.vs", null);
