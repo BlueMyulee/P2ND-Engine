@@ -7,7 +7,12 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - name: Send Commits to Discord
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Send Commits and Diffs to Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           COMMITS_JSON: ${{ toJson(github.event.commits) }}
@@ -19,16 +24,32 @@ jobs:
             exit 1
           fi
 
-          # Format all commits into a single Discord embed
-          PAYLOAD=$(echo "$COMMITS_JSON" | jq -c \
+          # Loop through each commit and grab its git diff
+          COMMITS_WITH_DIFF=$(echo "$COMMITS_JSON" | jq -c '.[]' | while read -r commit; do
+            ID=$(echo "$commit" | jq -r '.id')
+            
+            # Grab only the changed lines (+ and -), excluding file headers (+++ and ---)
+            DIFF=$(git show "$ID" --format="" --unified=0 | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | head -n 25 || true)
+            
+            echo "$commit" | jq -c --arg diff "$DIFF" '. + {diff: $diff}'
+          done | jq -s '.')
+
+          # Build the final Discord embed payload
+          PAYLOAD=$(echo "$COMMITS_WITH_DIFF" | jq -c \
             --arg repo "$REPO_NAME" \
             --arg branch "$BRANCH_NAME" \
             '{
               embeds: [{
                 title: "New Push to \($repo) (\($branch))",
                 description: (
-                  map("[\(.id[0:7])](\(.url)) **\(.author.name)**:\n\(.message)")
+                  map(
+                    (.message | split("\n")) as $lines |
+                    "[\(.id[0:7])](\(.url)) **\($lines[0])** — *\(.author.name)*" +
+                    (if ($lines | length) > 1 then "\n" + ($lines[1:] | join("\n")) else "" end) +
+                    (if .diff != "" then "\n```diff\n\(.diff)\n```" else "" end)
+                  )
                   | join("\n\n")
+                  | .[0:4000]
                 ),
                 color: 5814783
               }]
