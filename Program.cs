@@ -34,16 +34,18 @@ namespace RDN
             const int screenHeight = 1380;
 	        GpuDetection.RunDetection();
 
+            SetConfigFlags(Raylib_cs.ConfigFlags.Msaa4xHint);
             InitWindow(screenWidth, screenHeight, "P2ND Engine Test");
             //SetConfigFlags(Raylib_cs.ConfigFlags.FullscreenMode);
             //Raylib.ToggleBorderlessWindowed();
+            
             Engine.Game.Resource.Load.IO.Assets.LoadModels();
             Engine.Game.Resource.Load.IO.Assets.LoadMaterials();
             Engine.Game.Resource.Load.IO.Assets.LoadMapClusters();
             Engine.Game.Resource.Load.IO.Assets.LoadEntity();
             Scenestate.States.SwitcScene(4);
             Rlgl.EnableDepthTest();
-            SetTargetFPS(200);
+            SetTargetFPS(120);
                 while (!WindowShouldClose())
                 {
                     Process currentProcess = Process.GetCurrentProcess();

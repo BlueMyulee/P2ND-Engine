@@ -2,7 +2,7 @@
     "MaterialId" : 1, 
     "MaterialName":"GrinkleSenpai",
     "Shader":"PBR",
-    "Albedo":"resources/tex_lib/tex_generic/YJsen.jpg",
+    "Albedo":"resources/tex_lib/tex_generic/tex_test_pbr.png",
     "Normal":"resources/mesh/test/demotex/concnorma.jpg",
     "Mrao":"resources/mesh/prereq/default/DefaultTexture.png",
     "AlbedoIntensity":0,

@@ -1,1 +1,13 @@
-{"MaterialId" : 0, "MaterialName":"MainTexture","Shader":"PBR","Albedo":"resources/mesh/prereq/default/DefaultTextureDiffuse.png","Normal":"resources/mesh/test/demotex/concnorma.jpg","Mrao":"resources/mesh/prereq/default/DefaultTexture.png","AlbedoIntensity":0,"RoughnessIntensity":100,"MetalnessIntensity":0,"AmbientIntensity":1,"EmissionIntensity":0}
+{
+    "MaterialId" : 0, 
+    "MaterialName":"MainTexture",
+    "Shader":"PBR",
+    "Albedo":"resources/tex_lib/tex_generic/tex_test_pbr.png",
+    "Normal":"resources/tex_lib/tex_generic/tex_test_pbr_nm.png",
+    "Mrao":"resources/tex_lib/tex_generic/tex_test_pbr_mra.png",
+    "AlbedoIntensity":0,
+    "RoughnessIntensity":100,
+    "MetalnessIntensity":0,
+    "AmbientIntensity":1,
+    "EmissionIntensity":0
+}

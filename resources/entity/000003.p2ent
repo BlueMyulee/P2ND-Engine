@@ -1,6 +1,6 @@
 {
   "Components": [
-    "lightdir:1 1 1 10",
-    "lcolor:1"
+    "lightdir:1 1 1 20",
+    "lcolor:0"
   ]
 }

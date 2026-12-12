@@ -19,6 +19,7 @@ namespace Engine_Scenestates
 {
     class Scenestate
     {
+        public static Font fnt;
         public static List<Engine.Game.Objects.GameObjects.Lights> ligt = new List<GameObjects.Lights>();
         public static Shader yella;
         public static RenderTexture2D target;
@@ -71,6 +72,9 @@ namespace Engine_Scenestates
 
             public static void LoadPrereq()
             {
+                //fnt.BaseSize = 2048;
+                fnt = LoadFontEx("resources/ui/fonts/weezerfont.ttf", 200, null, 0);
+                SetTextureFilter(fnt.Texture, TextureFilter.Bilinear);
                 target = LoadRenderTexture(GetScreenWidth(), GetScreenHeight());
                 yella = LoadShader(null, "resources/shader/screen/yellowfilter.fs");
                 Engine.scenestate.Entity.LoadMapClusterData(0);

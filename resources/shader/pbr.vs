@@ -53,6 +53,6 @@ void main()
 
     vec4 worldSpace = matModel*vec4(vertexPosition, 1.0); // position of the model in the scene
     vec4 screenSpace = matLightVP*worldSpace; // position of the vertex in screen space. 
-        fragShadowDepth = screenSpace.z/screenSpace.w; // .z component is depth in screen space.
+    fragShadowDepth = screenSpace.z/screenSpace.w; // .z component is depth in screen space.
     fragShadowTexCoord = (screenSpace.xy/screenSpace.w)*.5+.5; // .xy is position on the screen
 }

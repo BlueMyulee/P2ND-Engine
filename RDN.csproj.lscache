@@ -1,4 +1,4 @@
-version=1
+version=2.3
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -8,21 +8,26 @@ version=1
 #   "dotnet.projectsystem.cacheInProjectFolder": true
 
 [project]
+project=RDN.csproj
 language=C#
 primary
 lastDtbSucceeded
 
 [properties]
 AssemblyName=RDN
-CommandLineArgsForDesignTimeEvaluation=-langversion:13.0 -define:TRACE
-CompilerGeneratedFilesOutputPath=
+BaseIntermediateOutputPath=obj/
+BaseOutputPath=bin/
+DebugSymbols=true
+HotReloadBrowserToolsEnabled=false
+IntermediateOutputPath=obj/Debug/net9.0/
 MaxSupportedLangVersion=13.0
+Optimize=false
+OutputType=Exe
 ProjectAssetsFile=<PATH>obj/project.assets.json
 RootNamespace=RDN
-RunAnalyzers=
-RunAnalyzersDuringLiveAnalysis=
-SolutionPath=<PATH>RDN.sln
+TargetFramework=net9.0
 TargetFrameworkIdentifier=.NETCoreApp
+TargetFrameworkVersion=v9.0
 TargetPath=<PATH>bin/Debug/net9.0/RDN.dll
 TargetRefPath=<PATH>obj/Debug/net9.0/ref/RDN.dll
 TemporaryDependencyNodeTargetIdentifier=net9.0
@@ -31,7 +36,7 @@ TemporaryDependencyNodeTargetIdentifier=net9.0
 /noconfig
 /unsafe+
 /checked-
-/nowarn:1701,1702,1701,1702
+/nowarn:1701,1702,1701,1702,8002
 /fullpaths
 /nostdlib+
 /errorreport:prompt
@@ -43,8 +48,8 @@ TemporaryDependencyNodeTargetIdentifier=net9.0
 /debug:portable
 /filealign:512
 /optimize-
-/out:obj\Debug\net9.0\RDN.dll
-/refout:obj\Debug\net9.0\refint\RDN.dll
+/out:obj/Debug/net9.0/RDN.dll
+/refout:obj/Debug/net9.0/refint/RDN.dll
 /target:exe
 /warnaserror-
 /utf8output
@@ -54,206 +59,85 @@ TemporaryDependencyNodeTargetIdentifier=net9.0
 
 [sourceFiles]
 engine/
- Engine_Logics.cs
- Engine_Render.cs
+ Game/
+  Components/
+   Anim/Component.Animation.cs
+   Generic/
+    Component.Player.cs
+    Component.Transform.cs
+   Physics/
+    Component.Collider.cs
+    Component.CollisionActive.cs
+   PostProcess/Component.Postprocessing.cs
+   Rendering/
+    LayerComponent/Component.RenderComponent.cs
+    Lighting/
+     Component.AmbientLight.cs
+     Component.Colour.cs
+     Component.LightDir.cs
+    Shader/Component.EdgeGlue.cs
+    Component.Mesh3d.cs
+    Component.Mesh3DTrans.cs
+    Component.Skybox.cs
+   Scripting/Component.Scripting.cs
+   Engine.Game.Components.cs
+   Engine.Game.ComponentSystem.cs
+  Entity/Engine.Game.Entity.cs
+  Legacy/Game_Objects.cs
+  Load/
+   Game.Resource.IO.cs
+   Game.Resource.Load.cs
+   Game.Resource.LoadMap.cs
+ Logics/
+  Sublogics/
+   Dev/
+    Logics.Dev.Variables.cs
+    Sub_Logic_DevConsole.cs
+   Player/Sub_Logic_PlayerControl.cs
+  Engine_Logics.cs
+ Physics/Engine_Physics.cs
+ Render/
+  Engine.Render.cs
+  Engine.Render.Lighting.cs
+  Engine.Render.Materials.cs
+  Engine.Render.Mesh.cs
+  Engine.Render.Optimization.Culling.cs
+ Engine.Scenestates.Entity.cs
  Engine_Resource.cs
  Engine_Scenestates.cs
- Engine.Game.Objects.cs
- Game_Physics.cs
- Game_ResourceFile.cs
- Sublogics/
-  Player/Sub_Logic_PlayerControl.cs
-  Sub_Logic_DevConsole.cs
-Gpu_Detection.cs
 obj/Debug/net9.0/
  .NETCoreApp,Version=v9.0.AssemblyAttributes.cs
  RDN.AssemblyInfo.cs
  RDN.GlobalUsings.g.cs
+Gpu_Detection.cs
 Program.cs
 
+[frameworkPacks]
+Microsoft.NETCore.App.Ref
+
 [metadataReferences]
-<DOTNET>/packs/Microsoft.NETCore.App.Ref/9.0.4/ref/net9.0/
- Microsoft.CSharp.dll
- Microsoft.VisualBasic.Core.dll
- Microsoft.VisualBasic.dll
- Microsoft.Win32.Primitives.dll
- Microsoft.Win32.Registry.dll
- mscorlib.dll
- netstandard.dll
- System.AppContext.dll
- System.Buffers.dll
- System.Collections.Concurrent.dll
- System.Collections.dll
- System.Collections.Immutable.dll
- System.Collections.NonGeneric.dll
- System.Collections.Specialized.dll
- System.ComponentModel.Annotations.dll
- System.ComponentModel.DataAnnotations.dll
- System.ComponentModel.dll
- System.ComponentModel.EventBasedAsync.dll
- System.ComponentModel.Primitives.dll
- System.ComponentModel.TypeConverter.dll
- System.Configuration.dll
- System.Console.dll
- System.Core.dll
- System.Data.Common.dll
- System.Data.DataSetExtensions.dll
- System.Data.dll
- System.Diagnostics.Contracts.dll
- System.Diagnostics.Debug.dll
- System.Diagnostics.DiagnosticSource.dll
- System.Diagnostics.FileVersionInfo.dll
- System.Diagnostics.Process.dll
- System.Diagnostics.StackTrace.dll
- System.Diagnostics.TextWriterTraceListener.dll
- System.Diagnostics.Tools.dll
- System.Diagnostics.TraceSource.dll
- System.Diagnostics.Tracing.dll
- System.dll
- System.Drawing.dll
- System.Drawing.Primitives.dll
- System.Dynamic.Runtime.dll
- System.Formats.Asn1.dll
- System.Formats.Tar.dll
- System.Globalization.Calendars.dll
- System.Globalization.dll
- System.Globalization.Extensions.dll
- System.IO.Compression.Brotli.dll
- System.IO.Compression.dll
- System.IO.Compression.FileSystem.dll
- System.IO.Compression.ZipFile.dll
- System.IO.dll
- System.IO.FileSystem.AccessControl.dll
- System.IO.FileSystem.dll
- System.IO.FileSystem.DriveInfo.dll
- System.IO.FileSystem.Primitives.dll
- System.IO.FileSystem.Watcher.dll
- System.IO.IsolatedStorage.dll
- System.IO.MemoryMappedFiles.dll
- System.IO.Pipelines.dll
- System.IO.Pipes.AccessControl.dll
- System.IO.Pipes.dll
- System.IO.UnmanagedMemoryStream.dll
- System.Linq.dll
- System.Linq.Expressions.dll
- System.Linq.Parallel.dll
- System.Linq.Queryable.dll
- System.Memory.dll
- System.Net.dll
- System.Net.Http.dll
- System.Net.Http.Json.dll
- System.Net.HttpListener.dll
- System.Net.Mail.dll
- System.Net.NameResolution.dll
- System.Net.NetworkInformation.dll
- System.Net.Ping.dll
- System.Net.Primitives.dll
- System.Net.Quic.dll
- System.Net.Requests.dll
- System.Net.Security.dll
- System.Net.ServicePoint.dll
- System.Net.Sockets.dll
- System.Net.WebClient.dll
- System.Net.WebHeaderCollection.dll
- System.Net.WebProxy.dll
- System.Net.WebSockets.Client.dll
- System.Net.WebSockets.dll
- System.Numerics.dll
- System.Numerics.Vectors.dll
- System.ObjectModel.dll
- System.Reflection.DispatchProxy.dll
- System.Reflection.dll
- System.Reflection.Emit.dll
- System.Reflection.Emit.ILGeneration.dll
- System.Reflection.Emit.Lightweight.dll
- System.Reflection.Extensions.dll
- System.Reflection.Metadata.dll
- System.Reflection.Primitives.dll
- System.Reflection.TypeExtensions.dll
- System.Resources.Reader.dll
- System.Resources.ResourceManager.dll
- System.Resources.Writer.dll
- System.Runtime.CompilerServices.Unsafe.dll
- System.Runtime.CompilerServices.VisualC.dll
- System.Runtime.dll
- System.Runtime.Extensions.dll
- System.Runtime.Handles.dll
- System.Runtime.InteropServices.dll
- System.Runtime.InteropServices.JavaScript.dll
- System.Runtime.InteropServices.RuntimeInformation.dll
- System.Runtime.Intrinsics.dll
- System.Runtime.Loader.dll
- System.Runtime.Numerics.dll
- System.Runtime.Serialization.dll
- System.Runtime.Serialization.Formatters.dll
- System.Runtime.Serialization.Json.dll
- System.Runtime.Serialization.Primitives.dll
- System.Runtime.Serialization.Xml.dll
- System.Security.AccessControl.dll
- System.Security.Claims.dll
- System.Security.Cryptography.Algorithms.dll
- System.Security.Cryptography.Cng.dll
- System.Security.Cryptography.Csp.dll
- System.Security.Cryptography.dll
- System.Security.Cryptography.Encoding.dll
- System.Security.Cryptography.OpenSsl.dll
- System.Security.Cryptography.Primitives.dll
- System.Security.Cryptography.X509Certificates.dll
- System.Security.dll
- System.Security.Principal.dll
- System.Security.Principal.Windows.dll
- System.Security.SecureString.dll
- System.ServiceModel.Web.dll
- System.ServiceProcess.dll
- System.Text.Encoding.CodePages.dll
- System.Text.Encoding.dll
- System.Text.Encoding.Extensions.dll
- System.Text.Encodings.Web.dll
- System.Text.Json.dll
- System.Text.RegularExpressions.dll
- System.Threading.Channels.dll
- System.Threading.dll
- System.Threading.Overlapped.dll
- System.Threading.Tasks.Dataflow.dll
- System.Threading.Tasks.dll
- System.Threading.Tasks.Extensions.dll
- System.Threading.Tasks.Parallel.dll
- System.Threading.Thread.dll
- System.Threading.ThreadPool.dll
- System.Threading.Timer.dll
- System.Transactions.dll
- System.Transactions.Local.dll
- System.ValueTuple.dll
- System.Web.dll
- System.Web.HttpUtility.dll
- System.Windows.dll
- System.Xml.dll
- System.Xml.Linq.dll
- System.Xml.ReaderWriter.dll
- System.Xml.Serialization.dll
- System.Xml.XDocument.dll
- System.Xml.XmlDocument.dll
- System.Xml.XmlSerializer.dll
- System.Xml.XPath.dll
- System.Xml.XPath.XDocument.dll
- WindowsBase.dll
 <NUGET>/
  bepuphysics/2.4.0/lib/net6.0/BepuPhysics.dll
  bepuutilities/2.4.0/lib/net6.0/BepuUtilities.dll
- raylib-cs/7.0.1/lib/net6.0/Raylib-cs.dll
+ imgui.net/1.91.6.1/lib/net8.0/ImGui.NET.dll
+ raylib-cs/7.0.2/lib/net8.0/Raylib-cs.dll
+ rlimgui-cs/3.2.0/lib/net6.0/rlImGui.dll
 
 [analyzerReferences]
-<DOTNET>/packs/Microsoft.NETCore.App.Ref/9.0.4/analyzers/dotnet/cs/
- Microsoft.Interop.ComInterfaceGenerator.dll
- Microsoft.Interop.JavaScript.JSImportGenerator.dll
- Microsoft.Interop.LibraryImportGenerator.dll
- Microsoft.Interop.SourceGeneration.dll
- System.Text.Json.SourceGeneration.dll
- System.Text.RegularExpressions.Generator.dll
-<DOTNET>/sdk/9.0.203/Sdks/Microsoft.NET.Sdk/analyzers/
+<NETSDK>/Sdks/Microsoft.NET.Sdk/analyzers/
  Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll
  Microsoft.CodeAnalysis.NetAnalyzers.dll
 
+[sdkAnalyzerConfigPolicy]
+Microsoft.NET.Sdk/analyzers
+
 [analyzerConfigFiles]
-<DOTNET>/sdk/9.0.203/Sdks/Microsoft.NET.Sdk/analyzers/build/config/analysislevel_9_default.globalconfig
 obj/Debug/net9.0/RDN.GeneratedMSBuildEditorConfig.editorconfig
+
+[projectReferences]
+
+[capabilities]
+CrossPlatformExecutable
+NativeAOT
+Pack
+SupportsHotReload

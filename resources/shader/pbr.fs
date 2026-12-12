@@ -15,7 +15,7 @@ struct Light {
 };
 
 // Input vertex attributes (from vertex shader)
-in vec3 fragPosition;
+in vec4 fragPosition;
 in vec2 fragTexCoord;
 in vec4 fragColor;
 in vec3 fragNormal;
@@ -56,6 +56,10 @@ uniform vec3 viewPos;
 
 uniform vec3 ambientColor;
 uniform float ambient;
+uniform sampler2D texture0;
+
+in vec2 fragShadowTexCoord;
+in float fragShadowDepth;
 
 uniform mat4 lightVP;
 uniform sampler2D shadowMap;
@@ -64,6 +68,26 @@ uniform int shadowMapResolution;
 
 // Reflectivity in range 0.0 to 1.0
 // NOTE: Reflectivity is increased when surface view at larger angle
+
+float shadowFactor()
+{
+    vec3 normal = normalize(fragNormal);
+    vec3 l = normalize(lightDir);
+
+    //vec4 texel = texture(texture0, fragTexCoord);
+    
+    vec4 fragPosLightSpace = lightVP*fragPosition;
+    fragPosLightSpace.xyz /= fragPosLightSpace.w;
+    fragPosLightSpace.xyz = (fragPosLightSpace.xyz + 1.0)/2.0;
+
+    float bias = max(0.00008*(1.0 - dot(normal, l)), 0.00008);
+    float sampleDepth = texture(shadowMap, fragPosLightSpace.xy).r;
+    
+    return fragPosLightSpace.z - bias > sampleDepth ? 0.3 : 1.0;
+
+    
+}
+
 vec3 SchlickFresnel(float hDotV,vec3 refl)
 {
     return refl + (1.0 - refl)*pow(1.0 - hDotV, 5.0);
@@ -89,34 +113,14 @@ float GeomSmith(float nDotV,float nDotL,float roughness)
 
 float ComputeShadows(vec3 normal, vec3 l)
 {
-    vec4 fragPosLightSpace = lightVP*vec4(fragPosition, 1);
-    vec3 projCoords = fragPosLightSpace.xyz / fragPosLightSpace.w;
-    projCoords = projCoords * 0.5 + 0.5;
-    if (projCoords.z > 1.0 ||
-    projCoords.z < 0.0 ||
-    projCoords.x < 0.0 ||
-    projCoords.x > 1.0 ||
-    projCoords.y < 0.0 ||
-    projCoords.y > 1.0)
-{
-    return 1.0;
-}
+    vec4 fragPosLightSpace = lightVP*fragPosition;
+    fragPosLightSpace.xyz /= fragPosLightSpace.w;
+    fragPosLightSpace.xyz = (fragPosLightSpace.xyz + 1.0)/2.0;
+
+    float bias = max(0.00008*(1.0 - dot(normal, l)), 0.00008);
+    float sampleDepth = texture(shadowMap, fragPosLightSpace.xy).r;
     
-    float bias = max(0.0002*(1.0 - dot(normal, l)), 0.00002) + 0.00001;
-
-    float shadowVisibility = 0.0;
-    vec2 texelSize = vec2(1.0/float(shadowMapResolution));
-    float currentDepth = projCoords.z;
-    for (int x = -1; x <= 1; x++)
-    {
-        for (int y = -1; y <= 1; y++)
-        {
-            float pcfDepth = texture(shadowMap, projCoords.xy + vec2(x,y) * texelSize).r;
-            shadowVisibility += (currentDepth - bias > pcfDepth) ? 0.0 : 1.0;
-        }
-    }
-
-    return shadowVisibility / 9.0;
+    return fragPosLightSpace.z - bias > sampleDepth ? 0.3 : 1.0;
 }
 
 vec3 ComputePBR()
@@ -144,7 +148,7 @@ vec3 ComputePBR()
         N = normalize(N*TBN);
     }
 
-    vec3 V = normalize(viewPos - fragPosition);
+    vec3 V = normalize(viewPos - vec3(fragPosition.xyz));
 
     vec3 emissive = vec3(0);
     emissive = (texture(emissiveMap, vec2(fragTexCoord.x*tiling.x+offset.x, fragTexCoord.y*tiling.y+offset.y)).rgb).g * emissiveColor.rgb*emissivePower * useTexEmissive;
@@ -156,6 +160,7 @@ vec3 ComputePBR()
 
     for (int i = 0; i < numOfLights; i++)
     {
+
         if (lights[i].enabled == 0)
             continue;
 
@@ -170,15 +175,15 @@ vec3 ComputePBR()
         }
         else
         {
-            L = normalize(lights[i].position - fragPosition);
-            float dist = length(lights[i].position - fragPosition);
+            L = normalize(lights[i].position - vec3(fragPosition.xyz));
+            float dist = length(lights[i].position - vec3(fragPosition.xyz));
         }
-
+        float shadow = ComputeShadows(N, L);
         vec3 H = normalize(V + L);
         vec3 radiance = lights[i].color.rgb * lights[i].intensity * attenuation;
 
         //if (lights[i].type == LIGHT_DIRECTIONAL)
-        //radiance *= ComputeShadows(N, L);
+        radiance *= shadow;
         // === Cook–Torrance ===
         float nDotV = max(dot(N, V), 0.0000001);
         float nDotL = max(dot(N, L), 0.0000001);
@@ -197,7 +202,7 @@ vec3 ComputePBR()
     }
     vec3 ambientFinal = (ambientColor + albedo)*ambient*0.5;
     
-    return ambientFinal + lightAccum*ao + emissive;
+    return ambientFinal + (lightAccum*ao) + emissive;
 }
 
 void main()
@@ -206,10 +211,11 @@ void main()
 
     // HDR tonemapping
     //color = pow(color, color + vec3(1.0));
-    color = pow(color, color + vec3(0.8));
+    color = pow(color, color + vec3(1.0));
     
     // Gamma correction
     color = pow(color, vec3(0.5/1.5));
-
     finalColor = vec4(color, 1.0);
+
+    
 }

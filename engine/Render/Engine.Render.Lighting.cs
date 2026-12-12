@@ -50,24 +50,23 @@ namespace Engine.Render.LightingEngine
                 //for(int i = 0; i < lightAddress.Length; i++)
                 //{
                     int i = 0;
-                    Console.WriteLine("Current pass: " + i);
+                    Console.WriteLine("Current pass: " + i + " / does this have...? " + Scenestate.entities[lightAddress[i]].HasComponent<ComponentSystem.LightDir>());
                     var _TempTarg = Scenestate.entities[lightAddress[i]].GetComponent<LightDir>().target;
                     var _TempPos = Scenestate.entities[lightAddress[i]].GetComponent<ComponentSystem.Transform>().position;
                     Vector3 lightDirection = Vector3.Normalize(_TempPos - _TempTarg);
-                    lCam.Target = _TempTarg;
-                    lCam.Position = _TempTarg + lightDirection * 15.0f;
+                    lCam.Target = campos;
+                    lCam.Position = _TempPos;
                     BeginTextureMode(shadowMap);
                     if(i == 0)
                     ClearBackground(Raylib_cs.Color.White);
                     BeginMode3D(lCam);
-                    BeginShaderMode(Shadercl.Shadow);
-                    lightView = Rlgl.GetMatrixModelview();
-                    lightProj = Rlgl.GetMatrixProjection();
-                    
-                    Mesh3DSystem.Update(GetFrameTime());
-                    EndShaderMode();
+                        double rres = 2048;
+                        int nearplane = 1, farplane = 10000;
+                        Rlgl.SetMatrixProjection(Matrix4x4.CreateOrthographic((float)-rres/2, (float)rres/2, nearplane, farplane));
+                        lightView = Rlgl.GetMatrixModelview();
+                        lightProj = Rlgl.GetMatrixProjection(); 
+                        Mesh3DSystem.Update(GetFrameTime());
                     EndMode3D();
-                    //Rlgl.Enable
                     EndTextureMode();
 
                     if(i == 0)

@@ -11,7 +11,7 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
         Mat_Std_Specular,
         Mat_Fullbright
     }
-    public class Materials //Uses Detected.
+    /*public class Materials //Uses Detected.
     {
         public Texture2D Albedo { get; set; }
         public Texture2D Normal { get; set; }
@@ -35,7 +35,7 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
             aoIntensity = aoi;
             emiIntensity = ei;
         }
-    }
+    }*/
     public class Shadercl
     {
         public static Shader Mat_PBR;//Physically based rendering shader. bit overkill.
@@ -78,16 +78,15 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
             emissiveIntensityLoc = GetShaderLocation(Mat_PBR, "emissivePower");
             emissiveColorLoc = GetShaderLocation(Mat_PBR, "emissiveColor");
             textureTilingLoc = GetShaderLocation(Mat_PBR, "tiling"); //apparently I didn't set the default value as .5 by .5, See 98.
-            lightVPLoc = GetShaderLocation(Mat_PBR, "lightVP");
-            shadowMapLoc = GetShaderLocation(Mat_PBR, "shadowMap");
-            Shadow.Locs[(int)ShaderLocationIndex.MatrixMvp] = GetShaderLocation(Shadow, "mvp");
-                
+            shadowMapLoc = GetShaderLocation(Mat_PBR, "shadowMap");  
+            lightVPLoc = GetShaderLocation(Mat_PBR, "lightVP");  
             
             SetShaderValue(Mat_PBR, GetShaderLocation(Mat_PBR, "shadowMapResolution"), 1024, ShaderUniformDataType.Int);
             SetShaderValue(Mat_PBR, GetShaderLocation(Mat_PBR, "useTexAlbedo"), &usage, ShaderUniformDataType.Int);
             SetShaderValue(Mat_PBR, GetShaderLocation(Mat_PBR, "useTexNormal"), &usage, ShaderUniformDataType.Int);
             SetShaderValue(Mat_PBR, GetShaderLocation(Mat_PBR, "useTexMRA"), &usage, ShaderUniformDataType.Int);
             SetShaderValue(Mat_PBR, GetShaderLocation(Mat_PBR, "useTexEmissive"), &usage, ShaderUniformDataType.Int);
+
         }
 
         public static unsafe void ShaderUpdateRuntimePrePBR()
@@ -105,7 +104,7 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
         }
          public static unsafe RenderTexture2D LoadShadowmapRenderTexture(int width, int height)
             {
-                RenderTexture2D target = new();
+                RenderTexture2D target = LoadRenderTexture(width, height);
 
                 target.Id = Rlgl.LoadFramebuffer();
                 target.Texture.Width = width;
@@ -123,7 +122,7 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
                     target.Texture.Mipmaps = 1;
                     
                     bool useRenderBuffer = false;
-                    target.Depth.Id = Rlgl.LoadTextureDepth(width, height, false);
+                    target.Depth.Id = Rlgl.LoadTextureDepth(width, height, 0);
                     target.Depth.Width = width;
                     target.Depth.Height = height;
                     target.Depth.Format = PixelFormat.UncompressedR32;
@@ -153,5 +152,7 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
                 }
             }
     }
+
+    
     
 }

@@ -11,7 +11,8 @@
   <ItemGroup>
     <PackageReference Include="BepuPhysics" Version="2.4.0" />
     <PackageReference Include="BepuUtilities" Version="2.4.0" />
-    <PackageReference Include="raylib-cs" Version="7.0.1" />
+    <PackageReference Include="raylib-cs" Version="7.0.2" />
+    <PackageReference Include="rlImgui-cs" Version="3.2.0" />
   </ItemGroup>
 
 </Project>

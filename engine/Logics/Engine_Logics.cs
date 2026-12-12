@@ -18,10 +18,9 @@ namespace Engine.Logics
     public class Game
     {
         // Player control logic moved to sub logic playercontrol.cs
-
-        public static void DeleteThisFunc()
+        public static void waitForThis()
         {
-
+            
         }
     }
 }
