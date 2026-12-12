@@ -18,6 +18,7 @@ AssemblyName=RDN
 BaseIntermediateOutputPath=obj/
 BaseOutputPath=bin/
 DebugSymbols=true
+EnableHotReloadInRuntimeConfigDevFile=true
 HotReloadBrowserToolsEnabled=false
 IntermediateOutputPath=obj/Debug/net9.0/
 MaxSupportedLangVersion=13.0
