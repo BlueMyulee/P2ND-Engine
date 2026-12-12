@@ -46,9 +46,10 @@ jobs:
                 description: (
                   map(
                     (.message | split("\n")) as $lines |
-                    "[\(.id[0:7])](\(.url)) **\($lines[0])** — *\(.author.name)*" +
-                    (if ($lines | length) > 1 then "\n" + ($lines[1:] | join("\n")) else "" end) +
-                    "\n```diff\n\(.stats)\n```"
+                    (($lines[1:] | join("\n")) | sub("^\\s+"; "") | sub("\\s+$"; "")) as $desc |
+                    "[\(.id[0:7])](\(.url)) **\($lines[0])** — *\(.author.name)*\n```diff\n" +
+                    (if \$desc != "" then "\(\$desc)\n\n" else "" end) +
+                    "\(.stats)\n```"
                   )
                   | join("\n\n")
                   | .[0:4000]
