@@ -12,7 +12,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Send Commits and Diffs to Discord
+      - name: Send Commits and Line Counts to Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           COMMITS_JSON: ${{ toJson(github.event.commits) }}
@@ -24,18 +24,20 @@ jobs:
             exit 1
           fi
 
-          # Loop through each commit and grab its git diff
-          COMMITS_WITH_DIFF=$(echo "$COMMITS_JSON" | jq -c '.[]' | while read -r commit; do
+          # Loop through each commit and sum up total added and deleted lines
+          COMMITS_WITH_STATS=$(echo "$COMMITS_JSON" | jq -c '.[]' | while read -r commit; do
             ID=$(echo "$commit" | jq -r '.id')
             
-            # Grab only the changed lines (+ and -), excluding file headers (+++ and ---)
-            DIFF=$(git show "$ID" --format="" --unified=0 | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | head -n 25 || true)
+            STATS=$(git show --numstat --format="" "$ID" | awk '
+              /^[0-9]/ { add += $1; del += $2 }
+              END { printf "+%d\n-%d", add, del }
+            ')
             
-            echo "$commit" | jq -c --arg diff "$DIFF" '. + {diff: $diff}'
+            echo "$commit" | jq -c --arg stats "$STATS" '. + {stats: $stats}'
           done | jq -s '.')
 
           # Build the final Discord embed payload
-          PAYLOAD=$(echo "$COMMITS_WITH_DIFF" | jq -c \
+          PAYLOAD=$(echo "$COMMITS_WITH_STATS" | jq -c \
             --arg repo "$REPO_NAME" \
             --arg branch "$BRANCH_NAME" \
             '{
@@ -46,7 +48,7 @@ jobs:
                     (.message | split("\n")) as $lines |
                     "[\(.id[0:7])](\(.url)) **\($lines[0])** — *\(.author.name)*" +
                     (if ($lines | length) > 1 then "\n" + ($lines[1:] | join("\n")) else "" end) +
-                    (if .diff != "" then "\n```diff\n\(.diff)\n```" else "" end)
+                    "\n```diff\n\(.stats)\n```"
                   )
                   | join("\n\n")
                   | .[0:4000]
