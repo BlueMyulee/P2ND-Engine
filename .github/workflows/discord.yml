@@ -47,7 +47,7 @@ jobs:
                   map(
                     (.message | split("\n")) as $lines |
                     (($lines[1:] | join("\n")) | sub("^\\s+"; "") | sub("\\s+$"; "")) as $desc |
-                    "[\(.id[0:7])](\(.url)) **\($lines[0])** — *\(.author.name)*" +
+                    "[\(.id[0:7])](\(.url)) \($lines[0]) — *\(.author.name)*" +
                     (if $desc != "" then "\n**\($desc)**" else "" end) +
                     "\n```diff\n\(.stats)\n```"
                   )
