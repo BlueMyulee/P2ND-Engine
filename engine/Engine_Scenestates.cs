@@ -84,7 +84,7 @@ namespace Engine_Scenestates
                 MaterialMemorySystem.checkActiveMaterialInScene();
                 
 
-               GC.Collect();
+               //GC.Collect();
 
             }
         
