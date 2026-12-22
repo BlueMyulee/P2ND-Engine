@@ -3,6 +3,7 @@ using System.Numerics;
 using Engine.Game.Resource.Load.Assets;
 using Engine.Game.Resource.Load.IO;
 using ComponentSystem;
+using Raylib_cs;
 namespace Engine.scenestate
 {
     class Entity
@@ -35,9 +36,9 @@ namespace Engine.scenestate
 
             for(int i = 0; i < entloc[addr].Components.Length; i++) // Specifically this
             {
-                Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new Transform());
-                Engine_Scenestates.Scenestate.entities[curcount].GetComponent<Transform>().position = transf;
-                Engine_Scenestates.Scenestate.entities[curcount].GetComponent<Transform>().scale.X = scale;
+                Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new ComponentSystem.Transform());
+                Engine_Scenestates.Scenestate.entities[curcount].GetComponent<ComponentSystem.Transform>().position = transf;
+                Engine_Scenestates.Scenestate.entities[curcount].GetComponent<ComponentSystem.Transform>().scale.X = scale;
 
                 if(entloc[addr].Components[i].Contains(':'))
                 {
@@ -79,6 +80,10 @@ namespace Engine.scenestate
                         case "lcolor":
                             Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new lightcolor());
                             Engine_Scenestates.Scenestate.entities[curcount].GetComponent<lightcolor>().lcolor = colr(reference[0]);
+                        break;
+                        case "cam3d":
+                            Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new Camera3DView());
+                            Engine_Scenestates.Scenestate.entities[curcount].GetComponent<Camera3DView>().camera3D.Position = Engine_Scenestates.Scenestate.entities[curcount].GetComponent<ComponentSystem.Transform>().position;
                         break;
                     }
                 }

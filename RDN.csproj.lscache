@@ -1,4 +1,4 @@
-version=2.3
+version=2.4
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -60,10 +60,11 @@ TemporaryDependencyNodeTargetIdentifier=net9.0
 
 [sourceFiles]
 engine/
- Game/
+ EC/
   Components/
    Anim/Component.Animation.cs
    Generic/
+    Component.Lookat.cs
     Component.Player.cs
     Component.Transform.cs
    Physics/
@@ -71,6 +72,11 @@ engine/
     Component.CollisionActive.cs
    PostProcess/Component.Postprocessing.cs
    Rendering/
+    Camera/
+     Component.Camera.cs
+     Component.FixedCam.cs
+     Component.Target.cs
+     Component.ThirdPerson.cs
     LayerComponent/Component.RenderComponent.cs
     Lighting/
      Component.AmbientLight.cs
@@ -89,6 +95,7 @@ engine/
    Game.Resource.IO.cs
    Game.Resource.Load.cs
    Game.Resource.LoadMap.cs
+ Generics/Engine_Resource.cs
  Logics/
   Sublogics/
    Dev/
@@ -104,7 +111,6 @@ engine/
   Engine.Render.Mesh.cs
   Engine.Render.Optimization.Culling.cs
  Engine.Scenestates.Entity.cs
- Engine_Resource.cs
  Engine_Scenestates.cs
 obj/Debug/net9.0/
  .NETCoreApp,Version=v9.0.AssemblyAttributes.cs
@@ -115,6 +121,16 @@ Program.cs
 
 [frameworkPacks]
 Microsoft.NETCore.App.Ref
+
+[frameworkAnalyzerReferences]
+interceptorsNamespaces=
+frameworkPacks=Microsoft.NETCore.App.Ref
+Microsoft.NETCore.App.Ref/Microsoft.Interop.ComInterfaceGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.JavaScript.JSImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.LibraryImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.Json.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
 
 [metadataReferences]
 <NUGET>/

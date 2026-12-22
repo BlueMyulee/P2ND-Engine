@@ -1,1 +1,4 @@
-{"MdlQ" : "resources/mesh/prereq/Def.glb", "ModelName" : "Plane"}
+{
+    "MdlQ" : "resources/mesh/prereq/Def.glb", 
+    "ModelName" : "Plane"
+}

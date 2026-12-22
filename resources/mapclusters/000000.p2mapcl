@@ -1,16 +1,16 @@
 {
   "mapName": "grinkletown",
   "entityRef": [
-    0,  2, 3,  1, 4
+    0,  2, 3,  1, 4, 5
   ],
   "entTransformX": [
-    0.0, 0, 0, 5, 0
+    0.0, 0, 0, 5, 0, 1
   ],
   "entTransformY": [
-    0.0, 0, 100, 0.5, -400
+    0.0, 0, 100, 0.5, -400, 1
   ],
   "entTransformZ": [
-    0.0, 0, -400,  10, -10
+    0.0, 0, -400,  10, -10, 1
   ],
   "xLeftAdjecent": 0,
   "xRightAdjecent": 0,
