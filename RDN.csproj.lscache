@@ -59,6 +59,7 @@ TemporaryDependencyNodeTargetIdentifier=net9.0
 /warnaserror+:NU1605,SYSLIB0011
 
 [sourceFiles]
+editor/Editor.cs
 engine/
  EC/
   Components/

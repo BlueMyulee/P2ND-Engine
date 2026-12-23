@@ -24,10 +24,10 @@ namespace RDN
     class Program
     {
         
-        public static int Main()
+        public static void Main(String[] args)
         {
             // Initialization
-            //--------------------------------------------------------------------------------------
+               //--------------------------------------------------------------------------------------
            
 
             const int screenWidth = 2320;
@@ -43,9 +43,11 @@ namespace RDN
             Engine.Game.Resource.Load.IO.Assets.LoadMaterials();
             Engine.Game.Resource.Load.IO.Assets.LoadMapClusters();
             Engine.Game.Resource.Load.IO.Assets.LoadEntity();
-            Scenestate.States.SwitcScene(4);
-            Rlgl.EnableDepthTest();
-            SetTargetFPS(120);
+            if(args.Contains("--Game"))
+            {
+                Scenestate.States.SwitcScene(4);
+                Rlgl.EnableDepthTest();
+                SetTargetFPS(120);
                 while (!WindowShouldClose())
                 {
                     Process currentProcess = Process.GetCurrentProcess();
@@ -61,9 +63,13 @@ namespace RDN
                     Engine.Logics.Dev.Variables.memory = privateMemoryMB;
                     Engine.Logics.Dev.Variables.memoryActual = aMemB;
                 }
-            CloseWindow();
+            }
+            else if(args.Contains("--Editor"))
+            {
+                
+            }
 
-            return 0;
+            CloseWindow();
     }
     }
 }
