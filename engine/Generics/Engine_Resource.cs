@@ -1,6 +1,8 @@
 using System.Numerics;
+using ComponentSystem;
 using Engine.Game.Objects;
 using Engine.Logics.Sub.PlayerCon.FirstPerson;
+using Engine_Scenestates;
 using Raylib_cs;
 using static Raylib_cs.Raylib;
 namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM.
@@ -90,10 +92,22 @@ namespace Engine.Resource ///NEXT STEP IS TO COMPLETELY OVERHAUL INTO ECS SYSTEM
         }
 
         public static unsafe void ShaderUpdateRuntimePrePBR()
-        {
-            //I forgot what this does // I forgot too ngl
-            var Shd_campos = ControlCorrespondant.camfps.Position; 
-            SetShaderValue(Mat_PBR, Mat_PBR.Locs[(int)ShaderLocationIndex.VectorView], Shd_campos, ShaderUniformDataType.Vec3);
+        {   //I REMEMBER NOW, THIS UPDATES POSITION VIA PBR
+            
+            var Shd_campos = Scenestate.entities[7].GetComponent<Camera3DView>().camera3D.Position;
+         
+            for(int i = 0; i <= Scenestate.entities.Count - 1; i++)
+            {
+                if(Scenestate.entities[i].HasComponent<Camera3DView>() == true)
+                {
+                    Shd_campos = Scenestate.entities[i].GetComponent<Camera3DView>().camera3D.Position;
+                    Console.WriteLine("SEEMS TO BE NORMAL?");
+                }
+                else
+                Console.WriteLine("Nah");
+                
+                SetShaderValue(Mat_PBR, Mat_PBR.Locs[(int)ShaderLocationIndex.VectorView], Shd_campos, ShaderUniformDataType.Vec3);
+            }
         }
 
         public static unsafe void ShaderUpdateRuntimeDuringPBR()

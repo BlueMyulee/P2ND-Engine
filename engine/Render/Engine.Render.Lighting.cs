@@ -45,7 +45,14 @@ namespace Engine.Render.LightingEngine
 
             public static unsafe void RenderLightPass()
             {
-                Vector3 campos = ControlCorrespondant.camfps.Position;
+                Vector3 campos;
+                for(int e = 0; e <= Scenestate.entities.Count - 1; e++)
+                {
+                    if(Scenestate.entities[e].HasComponent<Camera3DView>() == true)
+                    {
+                        campos = Scenestate.entities[e].GetComponent<Camera3DView>().camera3D.Position;
+                    }
+                }   
                 SetShaderValue(Shadercl.Mat_PBR, Shadercl.Mat_PBR.Locs[(int)ShaderLocationIndex.VectorView], &campos, ShaderUniformDataType.Vec3);
                 //for(int i = 0; i < lightAddress.Length; i++)
                 //{

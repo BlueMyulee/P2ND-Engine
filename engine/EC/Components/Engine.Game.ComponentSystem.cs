@@ -31,10 +31,15 @@ namespace Engine.Game
         }
     }
 
+    //Generics
     class TransformSystem : ComponentBaseSystem<Transform>{ }
+    
+    //Rendering
     class Mesh3DSystem : ComponentBaseSystem<ComponentSystem.Mesh3D>{ }
     class Mesh3DTransSystem : ComponentBaseSystem<ComponentSystem.Mesh3DTrans>{ }
     class LightDirSystem : ComponentBaseSystem<LightDir>{ }
     class SkyboxSystem : ComponentBaseSystem<Skybox> { }
     class Camera3DViewSystem : ComponentBaseSystem<Camera3DView>{ }
+    class TargetSystem : ComponentBaseSystem<Target>{ }
+    class LookatTargetSystem : ComponentBaseSystem<ComponentSystem.LookatTarget> {   }
 }

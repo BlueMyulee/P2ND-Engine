@@ -13,7 +13,7 @@ Will be replaced by ECS
 **************************/
 namespace Engine.Game.Objects
 {
-    public enum Prop_types
+    public enum Prop_types //We require this no longer.
     {
         Prop_Static,
         Prop_Phys,

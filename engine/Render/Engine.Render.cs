@@ -68,10 +68,18 @@ namespace Engine.Render
         public static unsafe void Rend_Unified()
         {
             Lighting.RenderLightPass();
-            UpdateCamera(ref ControlCorrespondant.camfps, CameraMode.Custom);  
-
+            for(int i = 0; i < Scenestate.entities.Count; i++)
+            {
+                var lastCamera = Scenestate.entities[7].GetComponent<Camera3DView>().camera3D;
+                if(Scenestate.entities[i].HasComponent<Camera3DView>() == true)
+                {
+                    UpdateCamera(ref Scenestate.entities[i].GetComponent<Camera3DView>().camera3D, CameraMode.Custom);  
+                }
+                else UpdateCamera(ref lastCamera, CameraMode.Custom); 
+            }
             BeginDrawing();
-                BeginMode3D(ControlCorrespondant.camfps);
+                Camera3DViewSystem.Update(GetFrameTime());
+                //BeginMode3D(ControlCorrespondant.camfps);
             
                     ClearBackground(Raylib_cs.Color.Black);
                     //SetShaderValueMatrix(GetShaderLocation(Shadercl/), Lighting.lightViewProj);

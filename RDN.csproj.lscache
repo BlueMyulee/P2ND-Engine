@@ -64,8 +64,8 @@ engine/
   Components/
    Anim/Component.Animation.cs
    Generic/
-    Component.Lookat.cs
-    Component.Player.cs
+    Component.LookatTarget.cs
+    Component.Target.cs
     Component.Transform.cs
    Physics/
     Component.Collider.cs
@@ -75,7 +75,6 @@ engine/
     Camera/
      Component.Camera.cs
      Component.FixedCam.cs
-     Component.Target.cs
      Component.ThirdPerson.cs
     LayerComponent/Component.RenderComponent.cs
     Lighting/

@@ -24,6 +24,7 @@ namespace Engine_Scenestates
         public static Shader yella;
         public static RenderTexture2D target;
         public static List<Entity> entities = new();
+        public static int[] TargetId = {};
 
         private static int state_id = 0; // 0 = splashscreen, 1 = menu, 2 = loading thread, 3 = ingame, 4 = test ingame[WILL DEPRECATE SOON]
         public class States
@@ -64,7 +65,7 @@ namespace Engine_Scenestates
                     //Engine.Game.Objects.GameObjects.Lights.UpdateShaderValues(ligt[2], Shadercl.Mat_PBR);
                     //Engine.Game.Objects.GameObjects.Lights.UpdateShaderValues(ligt[1], Shadercl.Mat_PBR);
                     //prop.Add(new GameObjects.Props(modl[0].mdl, 0x000002, Prop_types.Prop_Static, "gag", false, 0x000000, new Vector3(0.0f, 0f, 0.0f), Vector3.Zero, 1.0f));
-                    ControlCorrespondant.SetGameDefault(new Vector3(0.0f, 0.0f, 0.0f));
+                    //ControlCorrespondant.SetGameDefault(new Vector3(0.0f, 0.0f, 0.0f));
                     Console.WriteLine("DONE______________________________________________________________!\n");
                     
                 }
@@ -78,7 +79,7 @@ namespace Engine_Scenestates
                 target = LoadRenderTexture(GetScreenWidth(), GetScreenHeight());
                 yella = LoadShader(null, "resources/shader/screen/yellowfilter.fs");
                 Engine.scenestate.Entity.LoadMapClusterData(0);
-                Lighting.SetupLCam();
+                //Lighting.SetupLCam();
                 Console.WriteLine($"\n\n\n\nINFO: DEBUG: {entities.Count}");
                 MeshMemorySystem.CheckActiveMeshesInScene();
                 MaterialMemorySystem.checkActiveMaterialInScene();

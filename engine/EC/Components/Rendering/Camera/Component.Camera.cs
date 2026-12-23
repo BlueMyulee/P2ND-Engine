@@ -11,7 +11,7 @@ namespace ComponentSystem
         
         public Camera3DView()
         {
-            camera3D.Projection = CameraProjection.Orthographic;
+            camera3D.Projection = CameraProjection.Perspective;
             camera3D.Up = new Vector3(0.0f, 1.0f, 0.0f);
             camera3D.FovY = 45.0f;
 

@@ -81,10 +81,12 @@ namespace Engine.scenestate
                             Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new lightcolor());
                             Engine_Scenestates.Scenestate.entities[curcount].GetComponent<lightcolor>().lcolor = colr(reference[0]);
                         break;
-                        case "cam3d":
-                            Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new Camera3DView());
-                            Engine_Scenestates.Scenestate.entities[curcount].GetComponent<Camera3DView>().camera3D.Position = Engine_Scenestates.Scenestate.entities[curcount].GetComponent<ComponentSystem.Transform>().position;
+                        case "looktarget":
+                            Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new LookatTarget());
+                            Engine_Scenestates.Scenestate.entities[curcount].GetComponent<LookatTarget>().defaultLookID = reference[0];
+
                         break;
+
                     }
                 }
                 else
@@ -95,6 +97,17 @@ namespace Engine.scenestate
                         case "skybox":
                         Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new Skybox());
                         break;
+                        case "cam3d":
+                            Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new Camera3DView());
+                            Engine_Scenestates.Scenestate.entities[curcount].GetComponent<Camera3DView>().camera3D.Position = Engine_Scenestates.Scenestate.entities[curcount].GetComponent<ComponentSystem.Transform>().position;
+                        break;
+                        case "target":
+                            Engine_Scenestates.Scenestate.entities[curcount].AddComponent(new Target());
+                            Engine_Scenestates.Scenestate.entities[curcount].GetComponent<Target>().targetID =  Engine_Scenestates.Scenestate.TargetId.Length;
+                            Engine_Scenestates.Scenestate.TargetId = Engine_Scenestates.Scenestate.TargetId.Append(1).ToArray();
+                            Engine_Scenestates.Scenestate.TargetId[Engine_Scenestates.Scenestate.TargetId.Length - 1] = Engine_Scenestates.Scenestate.entities[curcount].GetComponent<Target>().targetID;
+                        break;
+                        
                     }
 
 

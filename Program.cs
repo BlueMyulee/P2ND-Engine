@@ -49,7 +49,7 @@ namespace RDN
                 while (!WindowShouldClose())
                 {
                     Process currentProcess = Process.GetCurrentProcess();
-                    ControlCorrespondant.UpdatePlayerLogic();
+                    //ControlCorrespondant.UpdatePlayerLogic();
                     SkyboxSystem.Update(GetFrameTime());
                     Shadercl.ShaderUpdateRuntimePrePBR();    
                     Renders.Rend_Unified();

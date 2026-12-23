@@ -1,0 +1,6 @@
+{
+  "Components": [
+    "cam3d",
+    "looktarget"
+  ]
+}
