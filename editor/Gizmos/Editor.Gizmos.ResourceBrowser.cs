@@ -22,7 +22,8 @@ namespace Editor.Gizmos
                     for(int i = 0; i < Engine.Game.Resource.Load.IO.Assets.entFab.Count; i++)
                     {
                         ImGui.PushID(i);
-                        ImGui.Text("0x" + i.ToString("x6"));
+                        ImGui.Text("0x" + i.ToString("x6") + "//" + Engine.Game.Resource.Load.IO.Assets.entFab[i].Name);
+                        ImGui.NewLine();
                         ImGui.SameLine();
                         if (ImGui.Button("Spawn"))
                         {
@@ -30,6 +31,7 @@ namespace Editor.Gizmos
                             ImGui.Spacing();
                             ImGui.Spacing();
                         }
+                        
                         ImGui.PopID();
                         ImGui.Spacing();
                         ImGui.Spacing();

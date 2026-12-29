@@ -1,4 +1,5 @@
 {
+  "Name" : "DirectionalLight02",
   "Components": 
   [
     "lightdir:1 1 1 2",

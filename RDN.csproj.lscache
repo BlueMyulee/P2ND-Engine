@@ -102,11 +102,11 @@ engine/
    Engine.Game.ComponentSystem.cs
   Entity/Engine.Game.Entity.cs
   Legacy/Game_Objects.cs
-  Load/
-   Game.Resource.IO.cs
-   Game.Resource.Load.cs
-   Game.Resource.LoadMap.cs
  Generics/Engine_Resource.cs
+ Load/
+  Game.Resource.IO.cs
+  Game.Resource.Load.cs
+  Game.Resource.LoadMap.cs
  Logics/
   Sublogics/
    Dev/

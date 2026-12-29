@@ -21,8 +21,12 @@ namespace Editor.InLevel.Viewport
 
         public static void UpdateViewport()
         {
+            if(IsMouseButtonDown(MouseButton.Right))
+            {
+                ViewPort3D.UpdateViewportCamera();
+            }
             BeginMode3D(viewportCamera);
-                DrawGrid(40, 5);
+            DrawGrid(40, 5);
             EndMode3D();
         }
         

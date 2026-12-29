@@ -21,7 +21,6 @@ namespace Engine.Logics.Sub.PlayerCon.FirstPerson
         private static float phi; //1 
         private static float theta; //2 
         private static float phi2;
-
         private static Vector2 mouseDelta;
         public static void SetGameDefault(Vector3 player)
         {
@@ -103,7 +102,7 @@ namespace Engine.Logics.Sub.PlayerCon.FirstPerson
 
         public static void ForCon()
         {
-                        if (IsKeyDown(KeyboardKey.W))
+            if (IsKeyDown(KeyboardKey.W))
             {
                 if (playerspeed < 8.0f)
                 {

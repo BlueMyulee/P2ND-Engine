@@ -1,4 +1,5 @@
 {
+  "Name" : "3DCamera",
   "Components": [
     "cam3d",
     "looktarget"

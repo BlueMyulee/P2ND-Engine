@@ -52,7 +52,8 @@ namespace Engine.Game.Resource.Load.Assets
 
     public class EntityFabs
     {
-         public string[] Components { get; set;} 
+        public string Name {get; set;}
+        public string[] Components { get; set;} 
     }
 
     public class MapCluster //0x000000 will be pre-requisites., 0x000001 - 0x00000F will be in vertical order, 
