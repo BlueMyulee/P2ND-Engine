@@ -15,7 +15,7 @@ namespace Editor
         {
             BeginDrawing();
             ClearBackground(Raylib_cs.Color.DarkGray);
-                        DrawText("You should press ESC to close", 1000, 400, 20, Raylib_cs.Color.White);
+            Editor.InLevel.Viewport.ViewportInitializer.UpdateViewport();
            
             rlImGui.Begin();
             ImGui.ShowDemoWindow();

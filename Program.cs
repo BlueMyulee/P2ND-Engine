@@ -73,6 +73,7 @@ namespace RDN
             Rlgl.EnableDepthTest();
             SetTargetFPS(120);
             rlImGui.Setup(true);
+            Editor.InLevel.Viewport.ViewportInitializer.ViewPortInitialize();
                 while (!WindowShouldClose())
                 {
                     Editor.EditorContext.RunEditor();

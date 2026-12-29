@@ -67,7 +67,9 @@ editor/
   Editor.Gizmos.Menubar.cs
   Editor.Gizmos.ResourceBrowser.cs
   Editor.Gizmos.SaveWindow.cs
- InLevel/Editor.InLevel.3DViewPort.cs
+ InLevel/
+  Editor.InLevel.Viewport.3DViewPort.cs
+  Editor.InLevel.Viewport.cs
  Editor.cs
 engine/
  EC/
