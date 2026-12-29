@@ -76,8 +76,7 @@ namespace Engine_Scenestates
                 //fnt.BaseSize = 2048;
                 fnt = LoadFontEx("resources/ui/fonts/weezerfont.ttf", 200, null, 0);
                 SetTextureFilter(fnt.Texture, TextureFilter.Bilinear);
-                target = LoadRenderTexture(GetScreenWidth(), GetScreenHeight());
-                yella = LoadShader(null, "resources/shader/screen/yellowfilter.fs");
+
                 Engine.scenestate.Entity.LoadMapClusterData(0);
                 //Lighting.SetupLCam();
                 Console.WriteLine($"\n\n\n\nINFO: DEBUG: {entities.Count}");

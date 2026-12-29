@@ -6,6 +6,7 @@ using Engine.Resource;
 using Raylib_cs;
 using Engine.Logics.Sub.PlayerCon.FirstPerson;
 using Engine.Render.Optimization.Culling;
+using rlImGui_cs;
 using Engine.Game;
 
 /****************************************
@@ -34,8 +35,6 @@ namespace RDN
             const int screenHeight = 1380;
 	        GpuDetection.RunDetection();
 
-            SetConfigFlags(Raylib_cs.ConfigFlags.Msaa4xHint);
-            InitWindow(screenWidth, screenHeight, "P2ND Engine Test");
             //SetConfigFlags(Raylib_cs.ConfigFlags.FullscreenMode);
             //Raylib.ToggleBorderlessWindowed();
             
@@ -45,6 +44,9 @@ namespace RDN
             Engine.Game.Resource.Load.IO.Assets.LoadEntity();
             if(args.Contains("--Game"))
             {
+                
+                SetConfigFlags(Raylib_cs.ConfigFlags.Msaa4xHint);
+                InitWindow(screenWidth, screenHeight, "P2ND Engine Test");
                 Scenestate.States.SwitcScene(4);
                 Rlgl.EnableDepthTest();
                 SetTargetFPS(120);
@@ -66,9 +68,18 @@ namespace RDN
             }
             else if(args.Contains("--Editor"))
             {
-                
+            Raylib.SetConfigFlags(ConfigFlags.Msaa4xHint | ConfigFlags.VSyncHint | ConfigFlags.ResizableWindow);
+            Raylib.InitWindow(screenWidth, screenHeight, "P2ND-Engine Editor");
+            Rlgl.EnableDepthTest();
+            SetTargetFPS(120);
+            rlImGui.Setup(true);
+                while (!WindowShouldClose())
+                {
+                    Editor.EditorContext.RunEditor();
+                }
+                rlImGui.Shutdown();
             }
-
+            
             CloseWindow();
     }
     }

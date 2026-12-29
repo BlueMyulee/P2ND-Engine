@@ -59,7 +59,16 @@ TemporaryDependencyNodeTargetIdentifier=net9.0
 /warnaserror+:NU1605,SYSLIB0011
 
 [sourceFiles]
-editor/Editor.cs
+editor/
+ Gizmos/
+  Editor.Gizmos.Devcon.cs
+  Editor.Gizmos.Inspector.cs
+  Editor.Gizmos.Maincontrol.cs
+  Editor.Gizmos.Menubar.cs
+  Editor.Gizmos.ResourceBrowser.cs
+  Editor.Gizmos.SaveWindow.cs
+ InLevel/Editor.InLevel.3DViewPort.cs
+ Editor.cs
 engine/
  EC/
   Components/
