@@ -4,6 +4,7 @@ using static Raylib_cs.Raylib;
 using Raylib_cs;
 using System.Numerics;
 
+
 namespace Editor.InLevel.Viewport 
 {
     public class ViewPort3D
@@ -30,82 +31,59 @@ namespace Editor.InLevel.Viewport
             Alt.Y = MathF.Sin(phi2);
 
             ViewportInitializer.viewportCamera.Target = Vector3.Add(ViewportInitializer.viewportCamera.Position, Alt);
+            
         }
 
         public static void UpdateCameraControls()
         {
             var normtarg = ViewportInitializer.viewportCamera.Position - ViewportInitializer.viewportCamera.Target;
+            var right = Vector3.Cross(ViewportInitializer.viewportCamera.Up, normtarg);
             if (IsKeyDown(KeyboardKey.A))
             {
-                if (speedR < 4.0f)
-                {
-                    speedR += 1.0f;
-                }
+
+                    speedR = 30.0f;
 
             }
 
             if (IsKeyDown(KeyboardKey.D))
             {
-                if (speedR > -4.0f)
-                {
-                    speedR -= 1.0f;
-                }
-
+                    speedR = -30.0f;
             }
 
             else if (IsKeyUp(KeyboardKey.A) && IsKeyUp(KeyboardKey.D))
             {
-                if (speedR > 0.00f)
-                {
-                    speedR -= 0.5f;
-                }
-
-                if (speedR < 0.00f)
-                {
-                    speedR += 0.5f;
-                }
-
-                if (speedR < 0.01f && speedR > -0.01)
-                {
                     speedR = 0.0f;
-                }
             }
 
             if (IsKeyDown(KeyboardKey.W))
             {
-                if (speedF < 8.0f)
-                {
-                    speedF += 2.0f;
-                }
-
+                speedF = 30.0f;
             }
 
             if (IsKeyDown(KeyboardKey.S))
             {
-                if (speedF > -8.0f)
-                {
-                    speedF -= 2.0f;
-                }
 
+                speedF = -30.0f;
+
+            }
+
+            if(IsKeyDown(KeyboardKey.E))
+            {
+                ViewportInitializer.viewportCamera.Position.Y += 30.0f * GetFrameTime();
+            }
+
+            if(IsKeyDown(KeyboardKey.Q))
+            {
+                ViewportInitializer.viewportCamera.Position.Y -= 30.0f * GetFrameTime();
             }
 
             else if (IsKeyUp(KeyboardKey.W) && IsKeyUp(KeyboardKey.S))
             {
-                if (speedF > 0.00f)
-                {
-                    speedF -= 0.5f;
-                }
-
-                if (speedF < 0.00f)
-                {
-                    speedF += 0.5f;
-                }
-
-                if (speedF < 0.01f && speedF > -0.01f)
-                {
-                    speedF = 0.0f;
-                }
+                speedF = 0.0f;
             }
+
+            ViewportInitializer.viewportCamera.Position = Vector3.Lerp(ViewportInitializer.viewportCamera.Position,Vector3.Subtract(ViewportInitializer.viewportCamera.Position, Vector3.Normalize(right) * speedR), 1.0f * GetFrameTime());
+            ViewportInitializer.viewportCamera.Position = Vector3.Lerp(ViewportInitializer.viewportCamera.Position, Vector3.Subtract(ViewportInitializer.viewportCamera.Position, Vector3.Normalize(normtarg) * speedF), 1.0f * GetFrameTime());
 
         }
     }

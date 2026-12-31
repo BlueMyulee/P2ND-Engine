@@ -71,6 +71,7 @@ editor/
   Editor.InLevel.Viewport.3DViewPort.cs
   Editor.InLevel.Viewport.cs
  Editor.cs
+ EditorVariables.cs
 engine/
  EC/
   Components/
